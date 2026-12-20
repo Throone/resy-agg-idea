@@ -1,201 +1,201 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aspen Reservations Launch Pad</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-hover: #0ea5e9;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 2rem 1rem;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    .container { max-width: 720px; margin: 0 auto; }
-    h1 { margin: 0 0 0.25rem; font-size: 1.75rem; }
-    .subtitle { color: var(--muted); margin: 0 0 1.5rem; font-size: 0.95rem; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
-      margin-bottom: 1.25rem;
-    }
-    .controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 0.75rem;
-      align-items: end;
-    }
-    @media (max-width: 560px) { .controls { grid-template-columns: 1fr; } }
-    label {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 0.3rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-    input, button {
-      width: 100%;
-      padding: 0.65rem 0.75rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #0f172a;
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-    input:focus { outline: 2px solid var(--accent); border-color: transparent; }
-    button {
-      cursor: pointer;
-      font-weight: 600;
-      transition: background 0.15s ease;
-    }
-    .btn-primary { background: var(--accent); color: #0f172a; border: none; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .section-title {
-      margin: 0 0 0.75rem;
-      font-size: 0.9rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .link-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 0.65rem;
-    }
-    a.launch-btn {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.7rem 0.9rem;
-      border-radius: 8px;
-      background: #0f172a;
-      border: 1px solid var(--border);
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-    a.launch-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .badge {
-      font-size: 0.7rem;
-      padding: 0.15rem 0.45rem;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .badge.ot { background: #991b1b; color: #fee2e2; }
-    .badge.resy { background: #7f1d1d; color: #fecaca; }
-    .badge.tock { background: #1e3a8a; color: #bfdbfe; }
-    .badge.sr { background: #14532d; color: #bbf7d0; }
-    .note {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 0.85rem;
-    }
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-top: 0.85rem;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-    .toggle-row input { width: auto; accent-color: var(--accent); }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aspen Reservation Check</title>
+<style>
+  :root { --bg:#faf8f5; --card:#fff; --text:#222; --muted:#6b6b6b; --accent:#7a1f2b; --line:#e3ded6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#17171a; --card:#222226; --text:#eee; --muted:#a0a0a8; --accent:#d9798a; --line:#38383e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:24px 16px; background:var(--bg); color:var(--text);
+         font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:640px; margin:0 auto; }
+  h1 { font-size:1.6rem; margin:0 0 4px; }
+  h2 { font-size:1.05rem; margin:0 0 10px; }
+  .sub { color:var(--muted); margin:0 0 20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:16px; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; }
+  label.f { flex:1; min-width:120px; font-size:.85rem; color:var(--muted); }
+  input[type=number], input[type=date], input[type=time], input[type=url] {
+    width:100%; margin-top:4px; padding:10px; font:inherit; color:var(--text);
+    background:var(--bg); border:1px solid var(--line); border-radius:8px; }
+  .check { display:flex; align-items:center; gap:8px; padding:6px 0; }
+  .check small { color:var(--muted); }
+  button { font:inherit; cursor:pointer; border-radius:8px; border:1px solid var(--accent);
+           padding:10px 16px; background:var(--accent); color:#fff; }
+  button.ghost { background:transparent; color:var(--accent); }
+  button.big { width:100%; margin-top:14px; padding:14px; font-size:1.05rem; }
+  .saved-item { display:flex; align-items:center; gap:8px; padding:6px 0; border-top:1px solid var(--line); }
+  .saved-item:first-of-type { border-top:0; }
+  .saved-item span { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .saved-item .x { padding:2px 10px; }
+  .add { display:flex; gap:8px; margin-top:12px; }
+  .add input { flex:1; }
+  .note { font-size:.85rem; color:var(--muted); margin-top:10px; }
+  #msg { color:var(--accent); font-size:.9rem; min-height:1.2em; margin-top:8px; }
+</style>
 </head>
 <body>
-  <div class="container">
-    <h1>Aspen Reservations Launch Pad</h1>
-    <p class="subtitle">Pick your date and party size—open OpenTable, Resy, Tock, and SevenRooms for Aspen in one click.</p>
+<main>
+  <h1>Aspen Reservation Check</h1>
+  <p class="sub">Enter the party and date, then open every booking site in its own tab.</p>
 
-    <div class="card">
-      <div class="controls">
-        <div>
-          <label for="dateInput">Date</label>
-          <input type="date" id="dateInput" />
-        </div>
-        <div>
-          <label for="partyInput">Guests</label>
-          <input type="number" id="partyInput" min="1" max="20" value="2" />
-        </div>
-        <div>
-          <button class="btn-primary" id="openMainBtn">Open Main 3 + SevenRooms</button>
-        </div>
-      </div>
-      <div class="toggle-row">
-        <input type="checkbox" id="includeSrToggle" checked />
-        <label for="includeSrToggle" style="margin:0;text-transform:none;font-weight:400;">
-          Include the individual SevenRooms tabs when clicking "Open"
-        </label>
-      </div>
-      <p class="note">
-        OpenTable defaults to 7:00 PM behind the scenes (since it requires a time in the URL). If your browser only opens the first tab, allow pop-ups for this site—or Ctrl/Cmd-click the buttons below.
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="section-title">City-Wide Browse (1 Tab Each)</div>
-      <div class="link-grid" id="mainLinks"></div>
-    </div>
-
-    <div class="card">
-      <div class="section-title">SevenRooms Spots in Aspen (No City Directory)</div>
-      <div class="link-grid" id="srLinks"></div>
+  <div class="card">
+    <div class="row">
+      <label class="f">Guests <input id="guests" type="number" min="1" max="20" value="2"></label>
+      <label class="f">Date <input id="date" type="date"></label>
+      <label class="f">Time <input id="time" type="time" value="19:00"></label>
     </div>
   </div>
 
-  <script>
-    const dateInput = document.getElementById('dateInput');
-    const partyInput = document.getElementById('partyInput');
-    const openMainBtn = document.getElementById('openMainBtn');
-    const includeSrToggle = document.getElementById('includeSrToggle');
-    const mainLinksEl = document.getElementById('mainLinks');
-    const srLinksEl = document.getElementById('srLinks');
+  <div class="card">
+    <h2>Platform searches (all Aspen restaurants)</h2>
+    <div id="platforms"></div>
+  </div>
 
-    // Default to tomorrow (local time)
-    const d = new Date();
-    d.setDate(d.getDate() + 1);
-    const pad = (n) => String(n).padStart(2, '0');
-    dateInput.value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  <div class="card">
+    <h2>Saved restaurants</h2>
+    <p class="note" style="margin-top:0">For restaurants on SevenRooms, Resy, Tock or OpenTable that you want to check directly. Paste any booking link for the restaurant once; the date, time and party size are filled in automatically each time.</p>
+    <div id="saved"></div>
+    <div class="add">
+      <input id="newUrl" type="url" placeholder="Paste a restaurant booking link">
+      <button class="ghost" id="addBtn">Add</button>
+    </div>
+  </div>
 
-    // Pre-loaded Aspen SevenRooms venues (since SevenRooms has no city-wide browse page)
-    const SEVENROOMS_VENUES = [
-      { name: 'Casa Tua Aspen', slug: 'casatuaaspen' },
-      { name: 'LE CAFÉ Aspen', slug: 'lecafeaspen' },
-      { name: 'Steakhouse No. 316', slug: 'steakhouse316' },
-      { name: 'Catch Steak Aspen', slug: 'catchsteakaspen' },
-      { name: 'Aosta', slug: 'aostaaspen' },
-      { name: 'The Wild Fig', slug: 'thewildfig' },
-      { name: 'Betula', slug: 'betulaaspen' }
-    ];
+  <button class="big" id="go">Open all selected in new tabs</button>
+  <div id="msg"></div>
+  <p class="note">If only one tab opens, your browser is blocking pop-ups. Allow pop-ups for this site once and try again. Availability pages are the booking sites' own; this tool only builds the links.</p>
+</main>
 
-    function buildUrls() {
-      const date = dateInput.value;
-      const party = partyInput.value || '2';
+<script>
+/* ---- Platform-wide Aspen searches. Edit these if a site changes its URL format. ---- */
+const PLATFORMS = [
+  { id:"opentable", name:"OpenTable", note:"Aspen search",
+    url:(p)=>`https://www.opentable.com/s?covers=${p.guests}&dateTime=${p.date}T${p.time}&term=${encodeURIComponent("Aspen, Colorado")}` },
+  { id:"resy", name:"Resy", note:"Aspen listings",
+    url:(p)=>`https://resy.com/cities/aspen-co?date=${p.date}&seats=${p.guests}` },
+  { id:"tock", name:"Tock", note:"Aspen search",
+    url:(p)=>`https://www.exploretock.com/search?city=Aspen&date=${p.date}&size=${p.guests}&time=${p.time}` },
+];
 
-      const main = [
-        {
-          name: 'OpenTable Aspen',
-          badge: 'OT',
-          cls: 'ot',
-          url: `https://www.opentable.com/s?dateTime=${encodeURIComponent(date + 'T19:00:00')}&covers=${encodeURIComponent(party)}&term=Aspen%2C%20CO`
-        },
-        {
-          name: 'Resy Aspen',
-          badge: 'Resy',
-          cls
+const $ = (id) => document.getElementById(id);
+const KEY = "aspenSavedRestaurants";
+const PKEY = "aspenPlatformChecks";
+
+function load(key, fallback) {
+  try { const v = JSON.parse(localStorage.getItem(key)); return v ?? fallback; } catch { return fallback; }
+}
+function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} }
+
+let saved = load(KEY, []);            // [{url, on}]
+let platformOn = load(PKEY, {});      // {id: bool}
+
+/* ---- Defaults ---- */
+const today = new Date();
+$("date").value = new Date(today.getTime() - today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+
+/* ---- Build a booking URL for a saved restaurant link ---- */
+function buildSaved(raw, p) {
+  let u;
+  try { u = new URL(raw); } catch { return null; }
+  const h = u.hostname.replace(/^www\./, "");
+  const [y, m, d] = p.date.split("-");
+  if (h.includes("sevenrooms.com")) {
+    u.searchParams.set("date", `${m}-${d}-${y}`);
+    u.searchParams.set("party_size", p.guests);
+    u.searchParams.set("time", p.time);
+  } else if (h.includes("resy.com")) {
+    u.searchParams.set("date", p.date);
+    u.searchParams.set("seats", p.guests);
+  } else if (h.includes("exploretock.com")) {
+    u.searchParams.set("date", p.date);
+    u.searchParams.set("size", p.guests);
+    u.searchParams.set("time", p.time);
+  } else if (h.includes("opentable.com")) {
+    u.searchParams.set("covers", p.guests);
+    u.searchParams.set("dateTime", `${p.date}T${p.time}`);
+  }
+  return u.toString();
+}
+
+function label(raw) {
+  try {
+    const u = new URL(raw);
+    const h = u.hostname.replace(/^www\./, "");
+    const slug = u.pathname.split("/").filter(Boolean).pop() || "";
+    return `${slug.replace(/[-_]/g, " ")} (${h})`;
+  } catch { return raw; }
+}
+
+/* ---- Render ---- */
+function renderPlatforms() {
+  $("platforms").innerHTML = "";
+  PLATFORMS.forEach(pl => {
+    const on = platformOn[pl.id] !== false;
+    const row = document.createElement("label");
+    row.className = "check";
+    row.innerHTML = `<input type="checkbox" ${on ? "checked" : ""}> <b>${pl.name}</b> <small>${pl.note}</small>`;
+    row.querySelector("input").addEventListener("change", e => {
+      platformOn[pl.id] = e.target.checked; save(PKEY, platformOn);
+    });
+    $("platforms").appendChild(row);
+  });
+}
+
+function renderSaved() {
+  const box = $("saved");
+  box.innerHTML = "";
+  if (!saved.length) {
+    box.innerHTML = '<p class="note">Nothing saved yet.</p>';
+    return;
+  }
+  saved.forEach((r, i) => {
+    const row = document.createElement("div");
+    row.className = "saved-item";
+    const cb = document.createElement("input");
+    cb.type = "checkbox"; cb.checked = r.on;
+    cb.addEventListener("change", () => { r.on = cb.checked; save(KEY, saved); });
+    const name = document.createElement("span");
+    name.textContent = label(r.url); name.title = r.url;
+    const x = document.createElement("button");
+    x.className = "ghost x"; x.textContent = "×"; x.setAttribute("aria-label", "Remove");
+    x.addEventListener("click", () => { saved.splice(i, 1); save(KEY, saved); renderSaved(); });
+    row.append(cb, name, x);
+    box.appendChild(row);
+  });
+}
+
+/* ---- Actions ---- */
+$("addBtn").addEventListener("click", () => {
+  const v = $("newUrl").value.trim();
+  try { new URL(v); } catch { $("msg").textContent = "That doesn't look like a full link (include https://)."; return; }
+  saved.push({ url: v, on: true });
+  save(KEY, saved);
+  $("newUrl").value = "";
+  $("msg").textContent = "";
+  renderSaved();
+});
+
+$("go").addEventListener("click", () => {
+  const p = { guests: $("guests").value, date: $("date").value, time: $("time").value || "19:00" };
+  if (!p.guests || !p.date) { $("msg").textContent = "Enter the number of guests and a date."; return; }
+
+  const urls = [];
+  PLATFORMS.forEach(pl => { if (platformOn[pl.id] !== false) urls.push(pl.url(p)); });
+  saved.forEach(r => { if (r.on) { const u = buildSaved(r.url, p); if (u) urls.push(u); } });
+
+  if (!urls.length) { $("msg").textContent = "Nothing selected."; return; }
+  let blocked = 0;
+  urls.forEach(u => { const w = window.open(u, "_blank", "noopener"); if (!w) blocked++; });
+  $("msg").textContent = blocked ? `${blocked} of ${urls.length} tabs were blocked. Allow pop-ups for this site and try again.` : "";
+});
+
+renderPlatforms();
+renderSaved();
+</script>
+</body>
+</html>
